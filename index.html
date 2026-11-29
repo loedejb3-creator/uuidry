@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>uuidry — UUID generator & inspector</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">uuidry</span>
+    <span class="tagline">generate v4 UUIDs with real crypto randomness, inspect versions and variants</span>
+  </header>
+
+  <main class="layout">
+    <section class="pane">
+      <div class="pane-head"><h2>Generate</h2>
+        <div class="pane-actions">
+          <select id="count">
+            <option>1</option><option selected>10</option><option>50</option><option>100</option>
+          </select>
+          <button id="genBtn" type="button">Generate</button>
+          <button id="copyBtn" type="button">Copy all</button>
+        </div>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head"><h2>Inspect / normalize</h2></div>
+      <div class="inspector">
+        <input id="inspectInput" spellcheck="false" placeholder="paste any UUID (braces, urn:, any case)">
+        <div id="inspectOut" class="inspectout"></div>
+        <div class="help">
+          Try: <code>urn:uuid:6BA7B810-9DAD-11D1-80B4-00C04FD430C8</code>,
+          <code>{00000000-0000-0000-C000-000000000000}</code>,
+          <code>00000000-0000-8000-8000-000000000000</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Randomness comes exclusively from the platform crypto API (crypto.getRandomValues) —
+    there is no silent fallback to Math.random; if no secure source exists the generator
+    refuses rather than pretend. Everything runs locally.
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
