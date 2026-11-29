@@ -1,0 +1,10 @@
+{
+  "name": "uuidry",
+  "version": "0.1.0",
+  "description": "UUID tool: RFC 4122 v4 generation with injectable randomness, validation, version/variant inspection. Zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.js"
+  }
+}
